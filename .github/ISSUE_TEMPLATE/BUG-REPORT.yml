@@ -16,9 +16,10 @@ body:
       label: Game Version & Loader
       description: If your game version & loader combination is not listed, it is considered unsupported.
       options:
+        - 26.3 Fabric
         - 26.1.2 Fabric
         - 26.1.2 Neoforge
-        - 26.3 Fabric
+        - 26.2 Fabric
     validations:
       required: true
   - type: input
