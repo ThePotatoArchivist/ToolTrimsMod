@@ -1,6 +1,9 @@
 {
+  "type": "datapatched:add_pools",
+  "targets": "minecraft:chests/igloo_chest",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -11,9 +14,7 @@
           "type": "minecraft:empty",
           "weight": 3
         }
-      ],
-      "rolls": 1.0
+      ]
     }
-  ],
-  "targets": "minecraft:chests/igloo_chest"
+  ]
 }

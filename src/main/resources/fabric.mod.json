@@ -38,10 +38,10 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
+		"minecraft": "~26.2-",
 		"java": ">=25",
 		"fabric-api": "*",
-		"lootinj": "^1.0.0"
+		"datapatched": "^2.0.0"
 	},
 	"suggests": {
 	}
