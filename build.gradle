@@ -3,13 +3,6 @@ plugins {
 	id 'maven-publish'
 }
 
-version = project.mod_version
-group = project.maven_group
-
-base {
-	archivesName = project.archives_base_name
-}
-
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -27,7 +20,6 @@ repositories {
 			includeGroup "maven.modrinth"
 		}
 	}
-    mavenCentral()
 }
 
 loom {
@@ -43,8 +35,9 @@ loom {
 
 fabricApi {
 	configureDataGeneration {
-        client = true
-    }
+		client = true
+		modId = "tooltrims"
+	}
 }
 
 loom.runs {
@@ -56,21 +49,20 @@ loom.runs {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	implementation include("maven.modrinth:datapatched:${project.datapatched_version}")
-
 }
 
 processResources {
-	inputs.property "version", project.version
+	def version = project.version
+	inputs.property "version", version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": project.version
+		expand "version": version
 	}
 }
 
@@ -84,11 +76,16 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
-	from("LICENSE") {
-		rename { "${it}_${project.base.archivesName.get()}"}
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from(["LICENSE.md", "LICENSE-CODE", "LICENSE-ART"]) {
+		rename { "${it}_$projectName"}
 	}
 }
 
@@ -96,7 +93,6 @@ jar {
 publishing {
 	publications {
 		create("mavenJava", MavenPublication) {
-			artifactId = project.archives_base_name
 			from components.java
 		}
 	}
