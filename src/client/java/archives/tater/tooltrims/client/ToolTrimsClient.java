@@ -9,7 +9,6 @@ import archives.tater.tooltrims.client.item.UnbakedTrimsModel;
 import archives.tater.tooltrims.client.resource.ClientTrimMaterial;
 import archives.tater.tooltrims.client.resource.ClientTrimOverlay;
 import archives.tater.tooltrims.client.resource.ClientTrimPattern;
-import archives.tater.tooltrims.mixin.client.SpriteSourcesAccessor;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.AtlasRegistry;
@@ -75,8 +74,8 @@ public class ToolTrimsClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, ToolTrims.id("trimmed_trident"), TexturedTridentModelRenderer.Unbaked.CODEC);
         Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, ToolTrims.id("trims"), UnbakedTrimsModel.CODEC);
         Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, ToolTrims.id("trident_trims"), TexturedTridentModelRenderer.UnbakedTrims.CODEC);
-        SpriteSourcesAccessor.getID_MAPPER().put(ToolTrims.id("trim_permutations"), TrimPermutationsSpriteSource.CODEC);
-        SpriteSourcesAccessor.getID_MAPPER().put(ToolTrims.id("single_trim_permutations"), SingleTrimPermutationsSpriteSource.CODEC);
+        Registry.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, ToolTrims.id("trim_permutations"), TrimPermutationsSpriteSource.CODEC);
+        Registry.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, ToolTrims.id("single_trim_permutations"), SingleTrimPermutationsSpriteSource.CODEC);
         AtlasRegistry.register(new AtlasManager.AtlasConfig(TRIDENT_TRIMS_SHEET, TRIDENT_TRIMS_ATLAS, false));
 
         var clientResources = ResourceLoader.get(PackType.CLIENT_RESOURCES);

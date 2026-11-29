@@ -5,7 +5,6 @@
   "client": [
     "ModelManagerMixin",
     "ModelTemplateAccessor",
-    "SpriteSourcesAccessor",
     "ThrownTridentRendererMixin"
   ],
   "injectors": {
