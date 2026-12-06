@@ -19,11 +19,15 @@ public class StoredJsonResourceReloadListener<T> extends PreparationJsonResource
         this.entries = entriesFuture;
     }
 
-    public CompletableFuture<Map<Identifier, T>> entries() {
+    public CompletableFuture<Map<Identifier, T>> entriesFuture() {
         return entries;
     }
 
+    public Map<Identifier, T> entries() {
+        return entriesFuture().resultNow();
+    }
+
     public Map<Identifier, T> joinEntries() {
-        return entries().join();
+        return entriesFuture().join();
     }
 }
