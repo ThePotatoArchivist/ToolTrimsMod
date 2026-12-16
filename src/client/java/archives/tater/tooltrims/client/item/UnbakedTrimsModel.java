@@ -25,17 +25,17 @@ import static net.minecraft.client.data.models.model.ItemModelUtils.*;
 
 public record UnbakedTrimsModel(Identifier basePath, Identifier parent, String textureSlot) implements ItemModel.Unbaked {
 
-    public static final String LAYER0 = "layer0";
+    public static final String LAYER1 = "layer1";
     public static final MapCodec<UnbakedTrimsModel> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("base_path").forGetter(UnbakedTrimsModel::basePath),
             Identifier.CODEC.fieldOf("parent").forGetter(UnbakedTrimsModel::parent),
-            Codec.STRING.optionalFieldOf("texture_slot", LAYER0).forGetter(UnbakedTrimsModel::textureSlot)
+            Codec.STRING.optionalFieldOf("texture_slot", LAYER1).forGetter(UnbakedTrimsModel::textureSlot)
     ).apply(instance, UnbakedTrimsModel::new));
 
     private static final boolean TRIM_PATCHER_INSTALLED = FabricLoader.getInstance().isModLoaded("trimpatcher");
 
     public UnbakedTrimsModel(Identifier basePath, Identifier parent) {
-        this(basePath, parent, LAYER0);
+        this(basePath, parent, LAYER1);
     }
 
     @Override
