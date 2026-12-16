@@ -50,8 +50,8 @@ public class ThrownTridentRendererMixin {
     private void setTrimSpriteLookup(EntityRendererProvider.Context context, CallbackInfo ci) {
         var tridentTrimAtlas = context.getAtlas(ToolTrimsClient.TRIDENT_TRIMS_ATLAS);
         trimSpriteLookup = memoize(trim -> {
-            var pattern = ToolTrimsClient.TRIM_PATTERNS.joinEntries().get(trim.pattern().unwrapKey().orElseThrow().identifier());
-            var material = ToolTrimsClient.TRIM_MATERIALS.joinEntries().get(trim.material().unwrapKey().orElseThrow().identifier());
+            var pattern = ToolTrimsClient.TRIM_PATTERNS.entries().get(trim.pattern().unwrapKey().orElseThrow().identifier());
+            var material = ToolTrimsClient.TRIM_MATERIALS.entries().get(trim.material().unwrapKey().orElseThrow().identifier());
             return pattern == null || material == null
                     ? null
                     : tridentTrimAtlas.getSprite(trimmedId("trident_entity_" + pattern.suffix() + "_" + material.suffix()));
