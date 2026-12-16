@@ -32,10 +32,11 @@ body:
   - type: dropdown
     id: isolated
     attributes:
-      label: Does the bug happen without other mods installed?
+      label: Have you isolated the bug?
+      description: This means you know which mods, if any, are needed to reproduce the bug
       options:
-        - 'Yes'
         - 'No'
+        - 'Yes'
     validations:
       required: true
   - type: input
@@ -50,6 +51,6 @@ body:
     id: screenshots
     attributes:
       label: Upload screenshots
-      description: If applicable, add screenshots to help explain your problem.
+      description: If the bug is visual, add screenshots to help explain your problem.
     validations:
       required: false
