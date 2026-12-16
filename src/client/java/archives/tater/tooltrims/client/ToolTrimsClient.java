@@ -56,12 +56,16 @@ public class ToolTrimsClient implements ClientModInitializer {
                 patterns.stream().flatMap(pattern ->
                         materials.stream().map(material -> {
                                 var modelId = UnbakedTrimsModel.createModelId(model.basePath(), pattern, material);
+                                var builder = new TextureSlots.Data.Builder();
+                                model.otherTextures().forEach(builder::addTexture);
+                                builder.addTexture(model.textureSlot(), new Material(modelId));
+
                                 return Pair.of(modelId, new CuboidModel(
                                         null,
                                         null,
                                         null,
                                         null,
-                                        new TextureSlots.Data.Builder().addTexture(model.textureSlot(), new Material(modelId)).build(),
+                                        builder.build(),
                                         model.parent()
                                 ));
                             }
