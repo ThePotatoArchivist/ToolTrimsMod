@@ -1,21 +1,16 @@
 package archives.tater.tooltrims.datagen;
 
-import archives.tater.tooltrims.registry.ToolTrimsItems;
 import archives.tater.tooltrims.registry.ToolTrimsTags;
-
+import archives.tater.tooltrims.registry.ToolTrimsItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-
-import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTrimRecipeBuilder;
-import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
@@ -23,15 +18,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.equipment.trim.TrimPattern;
-
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class TTRecipeGenerator extends RecipeProvider {
 
-    protected TTRecipeGenerator(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
-        super(recipeOutput, advancementOutput);
+    protected TTRecipeGenerator(HolderLookup.Provider registries, RecipeOutput output) {
+        super(registries, output);
     }
 
     public void offerToolTrimRecipe(Item template, Holder<TrimPattern> pattern, ResourceKey<Recipe<?>> key) {
@@ -51,21 +44,9 @@ public class TTRecipeGenerator extends RecipeProvider {
                 ToolTrimsItems.FROST_TEMPLATE, Items.SNOW_BLOCK
         );
         ToolTrimsItems.SMITHING_TEMPLATES.forEach((entry, templateItem) -> {
-            offerToolTrimRecipe(templateItem, output.lookup(Registries.TRIM_PATTERN).getOrThrow(entry), ResourceKey.create(Registries.RECIPE, entry.identifier().withSuffix("_template_smithing_trim")));
+            offerToolTrimRecipe(templateItem, registries.lookupOrThrow(Registries.TRIM_PATTERN).getOrThrow(entry), ResourceKey.create(Registries.RECIPE, entry.identifier().withSuffix("_template_smithing_trim")));
             copySmithingTemplate(templateItem, materials.get(templateItem));
         });
-    }
-
-    public static MultiRegistryBootstrap create() {
-        return new MultiRegistryBootstrap() {
-            public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
-                return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
-            }
-
-            public void run(final MultiRegistryBootstrap.BootstrapGetter registries) {
-                (new TTRecipeGenerator(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT))).buildRecipes();
-            }
-        };
     }
 
     public static class Provider extends FabricRecipeProvider {
@@ -75,8 +56,8 @@ public class TTRecipeGenerator extends RecipeProvider {
         }
 
         @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-            return new TTRecipeGenerator(recipes, advancements);
+        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+            return new TTRecipeGenerator(registries, output);
         }
 
         @Override

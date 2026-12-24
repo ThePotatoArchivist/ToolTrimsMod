@@ -27,8 +27,14 @@ public class ClientTrimMaterialGenerator extends ConditionalCodecDataProvider<Cl
                     provider,
                     trimMaterialModel.materialKey().identifier(),
                     ToolTrims.id(trimMaterialModel.materialKey().identifier().getPath()),
-                    trimMaterialModel.palette().suffix()
+                    trimMaterialModel.assets().base().suffix()
             );
+
+        materials(provider, "end_reborn", "crystalline", "featherzeal", "remnant");
+        materials(provider, "progression_reborn", "rose");
+        materials(provider, "enderite", "enderite");
+        materials(provider, "lighterend", "aurora");
+        materials(provider, "enderscape", "nebulite", "shadoline");
     }
 
     private void materials(BiConsumer<Identifier, ClientTrimMaterial> provider, String namespace, String... paths) {
@@ -42,7 +48,7 @@ public class ClientTrimMaterialGenerator extends ConditionalCodecDataProvider<Cl
     }
 
     private static void material(BiConsumer<Identifier, ClientTrimMaterial> provider, Identifier id, Identifier texture, String suffix) {
-        provider.accept(id, new ClientTrimMaterial(texture.withPrefix("trim/"), suffix));
+        provider.accept(id, new ClientTrimMaterial(texture.withPrefix("trims/color_palettes/"), suffix));
     }
 
     @Override

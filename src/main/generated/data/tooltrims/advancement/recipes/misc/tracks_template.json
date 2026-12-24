@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "tooltrims:tracks_template"
+        "recipe": "tooltrims:tracks_template"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

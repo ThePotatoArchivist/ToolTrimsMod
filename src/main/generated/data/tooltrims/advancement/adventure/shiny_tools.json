@@ -3,25 +3,25 @@
   "criteria": {
     "tool_trimmed_tooltrims:charge": {
       "conditions": {
-        "recipes": "tooltrims:charge_template_smithing_trim"
+        "recipe_id": "tooltrims:charge_template_smithing_trim"
       },
       "trigger": "minecraft:recipe_crafted"
     },
     "tool_trimmed_tooltrims:frost": {
       "conditions": {
-        "recipes": "tooltrims:frost_template_smithing_trim"
+        "recipe_id": "tooltrims:frost_template_smithing_trim"
       },
       "trigger": "minecraft:recipe_crafted"
     },
     "tool_trimmed_tooltrims:linear": {
       "conditions": {
-        "recipes": "tooltrims:linear_template_smithing_trim"
+        "recipe_id": "tooltrims:linear_template_smithing_trim"
       },
       "trigger": "minecraft:recipe_crafted"
     },
     "tool_trimmed_tooltrims:tracks": {
       "conditions": {
-        "recipes": "tooltrims:tracks_template_smithing_trim"
+        "recipe_id": "tooltrims:tracks_template_smithing_trim"
       },
       "trigger": "minecraft:recipe_crafted"
     }

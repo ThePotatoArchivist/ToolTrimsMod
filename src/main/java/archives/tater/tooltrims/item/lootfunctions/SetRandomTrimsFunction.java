@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import java.util.Optional;
+import java.util.List;
 
 public class SetRandomTrimsFunction extends LootItemConditionalFunction {
     public static final MapCodec<SetRandomTrimsFunction> MAP_CODEC = RecordCodecBuilder.mapCodec((i) ->
@@ -25,9 +25,8 @@ public class SetRandomTrimsFunction extends LootItemConditionalFunction {
     private final WeightedList<Holder<TrimPattern>> patterns;
     private final WeightedList<Holder<TrimMaterial>> materials;
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public SetRandomTrimsFunction(Optional<Holder<LootItemCondition>> condition, final WeightedList<Holder<TrimPattern>> patterns, final WeightedList<Holder<TrimMaterial>> materials) {
-        super(condition);
+    public SetRandomTrimsFunction(List<LootItemCondition> predicates, final WeightedList<Holder<TrimPattern>> patterns, final WeightedList<Holder<TrimMaterial>> materials) {
+        super(predicates);
         this.patterns = patterns;
         this.materials = materials;
     }
