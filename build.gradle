@@ -54,14 +54,15 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation include("maven.modrinth:datapatched:${project.datapatched_version}")
+	implementation "maven.modrinth:datapatched:${project.datapatched_version}"
+
 }
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
 
-	filesMatching("fabric.mod.json") {
+	filesMatching(["fabric.mod.json", "META-INF/neoforge.mods.toml"]) {
 		expand "version": version
 	}
 }
