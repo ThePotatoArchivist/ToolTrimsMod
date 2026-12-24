@@ -20,10 +20,6 @@ repositories {
 			includeGroup "maven.modrinth"
 		}
 	}
-	maven {
-		name = "JitPack"
-		url = "https://jitpack.io"
-	}
 }
 
 loom {
@@ -59,7 +55,6 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	implementation include("maven.modrinth:lootinj:${project.lootinj_version}")
-	implementation include("com.github.thepotatoarchivist:modelwrapper:${project.modelwrapper_version}")
 }
 
 processResources {
